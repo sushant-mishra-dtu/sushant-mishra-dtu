@@ -20,8 +20,6 @@ Most of what I build sits on one question, asked from both ends: what does ML ne
 
 ## Also on the bench
 
-**[ARUNA](https://github.com/sushant-mishra-dtu/ARUNA---Aerial-Real-time-Unsupervised-Neural-Anomaly-detector)** — An LSTM autoencoder that watches a UAV's MAVLink telemetry and flags GPS spoofing, packet injection, and replay. Trained on normal flight only, so it catches attacks it has never seen, and it says which channel was hit. Quantized to int8 and benchmarked through ONNX.
-
 **SIH-26168** (private team repo) — One continuously running Invariant EKF on SE₂(3) for GNSS-denied dead reckoning, with a learned speed head exactly where the physics runs out, NHC/ZUPT/ZARU constraints, and HMM map matching over an offline OSM graph. All on a phone IMU at 125 Hz in an Android operator app. Smart India Hackathon 2026.
 
 ## Currently
