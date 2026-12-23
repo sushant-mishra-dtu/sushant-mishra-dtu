@@ -4,7 +4,15 @@ Electrical engineering student at DTU, working toward the semiconductor industry
 
 Most of what I build sits on one question, asked from both ends: what does ML need from the hardware, and what can the hardware do for ML? Digital design and computer architecture on one side, models that have to run somewhere real on the other. They are not a pivot from one to the other. They run in parallel, and each keeps making the other make more sense.
 
-## Pinned
+## NoSlack Labs
+
+An independent two-person engineering lab I run with Sampoorn Nagpal, for FPGAs, embedded hardware and robotics. One rule: nothing counts as working until we've measured it.
+
+**[tapeout-automation](https://github.com/noslacklabs/tapeout-automation)** — Takes a digital chip from RTL to layout, then checks the result itself: DRC, LVS, parasitics, timing over three corners, and simulation of both the RTL and the routed netlist. A check needs evidence before it can pass, and one that couldn't run is reported as exactly that. Two reference designs build cleanly on the open IHP SG13G2 process through LibreLane. It's a development flow, not signoff yet.
+
+**[pcb-automation](https://github.com/noslacklabs/pcb-automation)** — A board declared in Python becomes a KiCad schematic and an expected netlist. KiCad then exports its own netlist, the two are compared pin by pin, and any mismatch fails the build. The schematic side works end to end on an example USB-C board with an STM32. Layout, mechanical checks and routing come next.
+
+## Selected work
 
 **[e-hvgp](https://github.com/sushant-mishra-dtu/e-hvgp)** — A RISC-V Vector (RVV 1.0) core in plain Verilog-2001. Vector units are where ML-shaped arithmetic actually runs, and quantized inference is full of widening and narrowing ops that produce register groups of different sizes from the same instruction stream. The question the core was built to test: if vector-register-file bank placement is chosen per group from EMUL/LMUL/SEW at rename time, do those mixed-width bank conflicts go down? Two builds differ in exactly one module, produce byte-identical architectural results, and are compared by counters. v1 does not beat the baseline. The result is negative, reproducible, and the cause is isolated to a design constraint. Xcelium for simulation, Vivado for synthesis.
 
@@ -20,11 +28,13 @@ Most of what I build sits on one question, asked from both ends: what does ML ne
 
 ## Also on the bench
 
-**SIH-26168** (private team repo) — One continuously running Invariant EKF on SE₂(3) for GNSS-denied dead reckoning, with a learned speed head exactly where the physics runs out, NHC/ZUPT/ZARU constraints, and HMM map matching over an offline OSM graph. All on a phone IMU at 125 Hz in an Android operator app. Smart India Hackathon 2026.
+**[C-RTL](https://github.com/sushant-mishra-dtu/campusconnect-labs)** — Prove a hardware skill on a borrowed FPGA and get a signed certificate for it. Verilog written in the browser is built with Yosys and nextpnr, then a separate examiner tests the circuit and signs the verdict. I built the RTL challenges and testbenches, the lab node agent, the ESP32 examiner firmware and the iCE40 flow. We don't have a board yet, so lab nodes simulate one and every certificate says so. HackShift 2026, team of four.
+
+**[BurnWatch](https://github.com/sushant-mishra-dtu/Burnwatch)** — Spots smoke from open burning in video. An integer reference model and a SystemVerilog core each turn a 1280×720 frame into 3,600 tile scores, and over 80 simulated frames the two agreed on all 288,000. Getting the core onto the board is the next step.
+
+**NAVDISHA** (SIH-26168, private team repo) — One continuously running Invariant EKF on SE₂(3) for GNSS-denied dead reckoning, with a learned speed head exactly where the physics runs out, NHC/ZUPT/ZARU constraints, and HMM map matching over an offline OSM graph. All on a phone IMU at 125 Hz in an Android operator app. Smart India Hackathon 2026.
 
 ## Currently
-
-Building [NoSlack Labs](https://noslacklabs.com) with Sampoorn Nagpal: an independent engineering lab for FPGAs, embedded hardware and robotics.
 
 Working on the state-augmented fix for E-HVGP v2, keeping PRs flowing into NeMo, and looking for RTL, digital design, or FPGA internships.
 
